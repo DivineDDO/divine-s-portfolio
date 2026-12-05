@@ -190,7 +190,7 @@ export default function Home() {
     target: musicRef,
     offset: ["start end", "end start"],
   });
-  const recordTurn = useTransform(musicProgress, [0, 2], [0, 720]);
+  const recordTurn = useTransform(musicProgress, [0, 1], [0, 720]);
 
   return (
     <main className="relative w-full overflow-x-clip">
