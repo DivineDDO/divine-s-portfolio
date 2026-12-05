@@ -20,7 +20,7 @@ function useElementProgress() {
 
 // Drifts its children as you scroll. A bigger speed (in px) means more movement.
 // Positive feels closer to you, negative feels further away.
-export function Parallax({ children, speed = 50, className = "" }) {
+export function Parallax({ children, speed = 40, className = "" }) {
   const [ref, progress] = useElementProgress();
   const y = useTransform(progress, [0, 1], [speed, -speed]);
 
@@ -58,8 +58,8 @@ export function ParallaxImage({
 // A giant line of text that slides sideways as you scroll up and down.
 export function ScrollMarquee({ words, reverse = false, className = "" }) {
   const [ref, progress] = useElementProgress();
-  const x = useTransform(progress, [0, 1], reverse ? ["-35%", "-5%"] : ["-5%", "-35%"]);
-  const line = Array(5).fill(words).flat(); // repeated so the line never runs out
+  const x = useTransform(progress, [0, 2.45], reverse ? ["-45%", "-5%"] : ["-5%", "-45%"]);
+  const line = Array(4).fill(words).flat(); // repeated so the line never runs out
 
   return (
     <div ref={ref} aria-hidden="true" className={`overflow-hidden select-none ${className}`}>
