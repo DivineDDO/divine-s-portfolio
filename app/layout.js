@@ -1,11 +1,10 @@
-// Next.js wraps every page in this component, so anything that applies
-// to the whole site lives here — the html/body tags, fonts, and page metadata
-// like the browser tab title.
+// The root layout wraps every page with shared fonts, metadata and global components.
+// MusicProvider creates one music state for the section player and floating widget.
 import { Geist, Lora } from "next/font/google";
 import "./globals.css";
 import MusicWidget from "@/components/MusicWidget";
+import { MusicProvider } from "@/components/music/MusicProvider";
 
-// Geist is used for body text, Lora (a serif) for the big headings.
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -18,16 +17,18 @@ const lora = Lora({
 });
 
 export const metadata = {
-  title: "Divine Obienu's Portfolio",
-  description: "Divine Obienu's portfolio: design projects, CAD work and music.",
+  title: "Divine Obienu | Design Engineering Portfolio",
+  description: "A portfolio exploring design engineering, CAD, prototyping, creative work and music.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${lora.variable} antialiased`}>
-        {children}
-        <MusicWidget />
+      <body className={geistSans.variable + " " + lora.variable + " antialiased"}>
+        <MusicProvider>
+          {children}
+          <MusicWidget />
+        </MusicProvider>
       </body>
     </html>
   );
