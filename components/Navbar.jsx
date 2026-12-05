@@ -11,6 +11,7 @@ import { useState, useEffect } from "react"
 const navItems = [
    { name: "About", id: "about" }, 
   { name: "Projects", id: "projects" },
+  { name: "Process", id: "process" },
   { name: "CAD", id: "CAD" },
   { name: "Music", id: "music" },
   { name: "Contact", id: "contact" },
