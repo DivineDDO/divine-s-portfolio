@@ -64,7 +64,7 @@ export default function ContactForm() {
       transition={{ duration: 0.8 }}
       className="relative z-10 mx-auto max-w-lg rounded-[2rem] bg-olive-deep p-8 text-cream shadow-[0_30px_60px_rgba(38,43,20,0.3)] md:p-10"
     >
-      <p className="mb-2 text-xs uppercase tracking-[0.35em] text-sage">05</p>
+      <p className="mb-2 text-xs uppercase tracking-[0.35em] text-sage">06</p>
       <h2 className="mb-6 font-display text-4xl font-semibold">
         Contact Me
       </h2>
