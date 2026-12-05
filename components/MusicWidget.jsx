@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./MusicWidget.module.css";
 import { useMusic } from "@/components/music/MusicProvider";
@@ -44,6 +44,9 @@ export default function MusicWidget() {
   const [isMinimized, setIsMinimized] = useState(false);
   const [activeCollection, setActiveCollection] = useState(collections.MY_MUSIC);
   const [coverFailed, setCoverFailed] = useState(false);
+
+  // Try the next track artwork again whenever the selected song changes.
+  useEffect(() => setCoverFailed(false), [activeTrack?.id]);
 
   const visibleTracks = tracks.filter((track) => track.collection === activeCollection);
 
