@@ -1,19 +1,19 @@
 "use client"
 // The nav bar at the top of the site. On desktop it hides itself once you scroll
 // down a bit, then comes back if you move the mouse near the top of the screen
-// or scroll back up. Each link also gets a coloured pill behind it that slides
-// smoothly between links as you hover or as the active section changes.
+// or scroll back to the top. An olive pill slides smoothly between the links as
+// you hover or as the active section changes.
 import { Link } from "react-scroll"
 import { motion } from "framer-motion"
 import { useState, useEffect } from "react"
 
-// The five links in the nav, each with the section id it jumps to and its accent colour.
+// The five links in the nav, each with the section id it jumps to.
 const navItems = [
-  { name: "Projects", id: "projects", color: "blue" },
-  { name: "CAD", id: "CAD", color: "orange" },
-  { name: "Music", id: "music", color: "purple" },
-  { name: "About", id: "about", color: "green" },
-  { name: "Contact", id: "contact", color: "pink" },
+   { name: "About", id: "about" }, 
+  { name: "Projects", id: "projects" },
+  { name: "CAD", id: "CAD" },
+  { name: "Music", id: "music" },
+  { name: "Contact", id: "contact" },
 ]
 
 export default function Navbar() {
@@ -21,7 +21,7 @@ export default function Navbar() {
   const [hovered, setHovered] = useState(null) // which link the mouse is over
 
   const [hidden, setHidden] = useState(false)
-  const SCROLL_THRESHOLD = 120   // px (scroll past this -> hide)
+  const SCROLL_THRESHOLD = 130   // px (scroll past this -> hide)
   const HOTSPOT = 70             // px from top to reveal when pointer moves there
 
   // Decide whether the navbar should start hidden, based on how far down the
@@ -92,96 +92,59 @@ export default function Navbar() {
     }
   }, [])
 
-  // Gets the Tailwind classes for a nav item's colour.
-  const getColor = (color, type) => {
-    const colors = {
-      blue: { text: "text-blue-400", bg: "bg-blue-500/20" },
-      orange: { text: "text-orange-400", bg: "bg-orange-500/20" },
-      purple: { text: "text-purple-400", bg: "bg-purple-500/20" },
-      green: { text: "text-green-400", bg: "bg-green-500/20" },
-      pink: { text: "text-pink-400", bg: "bg-pink-500/20" },
-    }
-    return colors[color]?.[type] || colors.blue[type]
-  }
-
-  // Picks the glow effect for a colour (defined in globals.css).
-  const glowFor = (color) =>
-    color === "blue" ? "bg-blue-glow" :
-    color === "orange" ? "bg-orange-glow" :
-    color === "purple" ? "bg-purple-glow" :
-    color === "green" ? "bg-green-glow" :
-    "bg-pink-glow"
+  // The pill sits behind whichever link is hovered, otherwise the active one.
+  const highlighted = hovered ?? active
 
   return (
     <motion.nav
-      initial={{ y: -70, opacity: 0 }}
-      animate={{ y: hidden ? -90 : 0, opacity: hidden ? 0 : 1 }}
+      initial={{ y: -90, opacity: 0 }}
+      animate={{ y: hidden ? -100 : 0, opacity: hidden ? 0 : 1 }}
       transition={{ type: "spring", stiffness: 260, damping: 28 }}
-      className="fixed top-0 left-0 w-full bg-neutral-950/70 backdrop-blur-lg text-white px-4 md:px-6 py-3 flex justify-between items-center z-50 border-b border-neutral-800"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      className="fixed inset-x-3 top-3 z-50 mx-auto flex max-w-4xl items-center justify-between rounded-full border border-olive/20 bg-cream/90 py-2 pl-4 pr-1.5 md:pl-5 md:pr-2 text-olive-night shadow-[0_10px_30px_rgba(38,43,20,0.2)] backdrop-blur-lg"
       onPointerEnter={() => setHidden(false)}
     >
-      <a href="/" className="text-lg md:text-xl font-bold hover:text-gray-300 transition whitespace-nowrap mr-4">
-        Divine<span className="text-red-700">.</span>
+      <a href="/" className="mr-2 whitespace-nowrap font-display text-base font-semibold md:text-xl">
+        Divine<span className="text-olive-soft">.</span>
       </a>
 
       {/* Nav items container – scrollable on mobile */}
       <div
         className="
-          flex gap-4 md:gap-5 text-sm
+          flex text-xs md:gap-1 md:text-sm
           overflow-x-auto overflow-y-hidden whitespace-nowrap
-          md:overflow-visible
           [-webkit-overflow-scrolling:touch]
           scrollbar-hide
         "
+        onMouseLeave={() => setHovered(null)}
       >
-        {navItems.map((item) => {
-          const isActive = active === item.id
-          const isHovered = hovered === item.id
-          const color = getColor(item.color, "text")
-          const bgColor = getColor(item.color, "bg")
-          const glowClass = glowFor(item.color)
-
-          return (
-            <motion.div
-              key={item.id}
-              className="relative cursor-pointer"
-              onMouseEnter={() => setHovered(item.id)}
-              onMouseLeave={() => setHovered(null)}
+        {navItems.map((item) => (
+          <div key={item.id} className="relative cursor-pointer" onMouseEnter={() => setHovered(item.id)}>
+            {/* react-scroll's Link smooth-scrolls to the matching section id,
+                and spy watches scroll position to mark the right link active
+                without needing a click. */}
+            <Link
+              to={item.id}
+              smooth={true}
+              spy={true}
+              duration={800}
+              onSetActive={() => setActive(item.id)}
+              onSetInactive={() => setActive((current) => (current === item.id ? null : current))}
+              className={`relative block rounded-full px-2 py-1.5 font-medium transition-colors duration-300 md:px-4 ${
+                highlighted === item.id ? "text-cream" : "text-olive-deep"
+              }`}
             >
-              {/* react-scroll's Link smooth-scrolls to the matching section id,
-                  and spy watches scroll position to mark the right link active
-                  without needing a click. */}
-              <Link
-                to={item.id}
-                smooth={true}
-                spy={true}
-                offset={-70}
-                duration={600}
-                onSetActive={() => setActive(item.id)}
-                className={`relative px-3 py-1 font-medium transition-colors duration-300 ${
-                  isActive ? color : "text-gray-400"
-                }`}
-              >
-                {/* The coloured pill behind the active or hovered link. layoutId
-                    lets it slide smoothly to its new spot instead of just jumping there. */}
-                {(isHovered || isActive) && (
-                  <motion.span
-                    layoutId={`bubble-${item.id}`}
-                    className={`absolute inset-0 rounded-full ${bgColor} ${glowClass}`}
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0, opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                  />
-                )}
-
-                <span className="relative z-10">{item.name}</span>
-              </Link>
-            </motion.div>
-          )
-        })}
+              {/* Sharing one layoutId lets the pill slide from link to link */}
+              {highlighted === item.id && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 rounded-full bg-olive"
+                  transition={{ type: "spring", stiffness: 300, damping: 28 }}
+                />
+              )}
+              <span className="relative z-10">{item.name}</span>
+            </Link>
+          </div>
+        ))}
       </div>
     </motion.nav>
   )

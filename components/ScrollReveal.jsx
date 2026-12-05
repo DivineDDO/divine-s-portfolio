@@ -19,14 +19,14 @@ export function AppleScrollSection({ sectionRef, children, className = "" }) {
     offset: ["start end", "end start"],
   });
 
-  // Turns that 0-1 number into opacity/scale/position values: invisible and small
-  // at 0, fully visible by 0.25, stays that way until 0.75, then fades back out by 1.
-  const opacity = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0, 1, 1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0.82, 1, 1, 0.82]);
-  const y = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [120, 0, 0, -120]);
+  // Turns that 0-1 number into opacity/scale/position values: faded and slightly
+  // small at 0, fully visible by 0.2, stays that way until 0.8, then eases back out.
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.1, 1, 1, 0.1]);
+  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.92, 1, 1, 0.94]);
+  const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [70, 0, 0, -50]);
 
   return (
-    <motion.div style={{ opacity, scale, y }} className={className}>
+    <motion.div style={{ opacity, scale, y }} className={`parallax-layer ${className}`}>
       {children}
     </motion.div>
   );

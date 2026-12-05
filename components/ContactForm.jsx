@@ -62,72 +62,74 @@ export default function ContactForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      className="relative z-10 max-w-md mx-auto bg-neutral-900/80 backdrop-blur-xl p-8 rounded-3xl border border-neutral-700/80 shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-shadow"
+      className="relative z-10 mx-auto max-w-lg rounded-[2rem] bg-olive-deep p-8 text-cream shadow-[0_30px_60px_rgba(38,43,20,0.3)] md:p-10"
     >
-      <h2 className="text-3xl font-semibold text-white mb-4">
+      <p className="mb-2 text-xs uppercase tracking-[0.35em] text-sage">05</p>
+      <h2 className="mb-6 font-display text-4xl font-semibold">
         Contact Me
       </h2>
 
       {/* Swap the form for a thank-you message once it's sent */}
       {sent ? (
-        <p className="text-green-300 text-lg text-center">
+        <p className="text-sage text-lg text-center">
           Message sent successfully! ✨
         </p>
       ) : (
         <form onSubmit={sendEmail} className="space-y-4">
           <div>
-            <label className="block text-sm text-gray-300 mb-1">Name</label>
+            <label htmlFor="from_name" className="block text-sm text-cream-deep mb-1">Name</label>
             <input
               type="text"
+              id="from_name"
               name="from_name"
               value={formData.from_name}
               onChange={handleChange}
               required
-              className="w-full p-3 rounded-xl bg-neutral-800/80 text-white placeholder-gray-400 border border-neutral-700 focus:outline-none focus:border-white/40 focus:bg-neutral-800 transition"
+              className="w-full p-3 rounded-xl bg-cream text-olive-night border border-cream-deep focus:outline-none focus:ring-4 focus:ring-sage/50 transition"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">Email</label>
+            <label htmlFor="from_email" className="block text-sm text-cream-deep mb-1">Email</label>
             <input
               type="email"
+              id="from_email"
               name="from_email"
               value={formData.from_email}
               onChange={handleChange}
               required
-              className="w-full p-3 rounded-xl bg-neutral-800/80 text-white placeholder-gray-400 border border-neutral-700 focus:outline-none focus:border-white/40 focus:bg-neutral-800 transition"
+              className="w-full p-3 rounded-xl bg-cream text-olive-night border border-cream-deep focus:outline-none focus:ring-4 focus:ring-sage/50 transition"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">Message</label>
+            <label htmlFor="message" className="block text-sm text-cream-deep mb-1">Message</label>
             <textarea
+              id="message"
               name="message"
               value={formData.message}
               onChange={handleChange}
               required
               rows="4"
-              className="w-full p-3 rounded-xl bg-neutral-800/80 text-white placeholder-gray-400 border border-neutral-700 focus:outline-none focus:border-white/40 focus:bg-neutral-800 transition"
+              className="w-full p-3 rounded-xl bg-cream text-olive-night border border-cream-deep focus:outline-none focus:ring-4 focus:ring-sage/50 transition"
             ></textarea>
           </div>
 
           {/* Only shows up if validation or sending fails */}
           {error ? (
-            <p className="text-sm text-red-300">{error}</p>
+            <p className="text-sm text-amber-200">{error}</p>
           ) : null}
 
           <motion.button
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.95 }}
             type="submit"
-            className="w-full py-3 rounded-xl bg-white text-neutral-950 font-semibold shadow-[0_8px_24px_rgba(255,255,255,0.15)] hover:bg-neutral-200 transition"
+            className="w-full py-3 rounded-full bg-sage text-olive-night font-semibold hover:bg-cream transition-colors cursor-pointer"
           >
             Send Message
           </motion.button>
         </form>
       )}
-
-      <div className="absolute inset-0 rounded-3xl border border-white/5 -z-10"></div>
     </motion.div>
   );
 }

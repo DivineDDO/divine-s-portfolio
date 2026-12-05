@@ -4,28 +4,78 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-import Navbar from "../components/Navbar";
-import FloatingParticles from "@/components/FloatingParticles";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import ContactForm from "@/components/ContactForm";
+import { FadeUp, AppleScrollSection } from "@/components/ScrollReveal";
+import {
+  Parallax,
+  ParallaxImage,
+  ScrollMarquee,
+  ScrollRevealText,
+  ScrollProgressBar,
+} from "@/components/Parallax";
 import { blenderProjects } from "./data";
-import ContactForm from "../components/ContactForm";
-import SoftParticles from "@/components/SoftParticles";
-import { FadeUp, StaggerGroup, staggerItem, AppleScrollSection } from "@/components/ScrollReveal";
 
-// The little thumbnail inside each CAD card. If the image fails to load, it just falls back to a placeholder.
-function ProjectPreview({ src, alt }) {
-  const [imageSrc, setImageSrc] = useState(src);
+// The two featured projects. To add another, copy a block and change the details.
+const featuredProjects = [
+  {
+    title: "LED Lamp",
+    label: "Personal Project • Year 10–11",
+    art: "lamp",
+    speed: 25,
+    href: "https://1drv.ms/p/c/f5bd0da8c5428b6f/EbAq4qFF95ZKmnc7aFObCv4BjB_rHf3NJmEZID0bu7Ltag?e=h0poN3",
+    description:
+      "My first design project, built outside of any coursework. A minimalist LED lamp that prioritises clean form, controlled light spill and user comfort — exploring how simple geometry, surface treatment and colour temperature can shape the mood of a space.",
+  },
+  {
+    title: "Transitional Chess",
+    label: "GCSE Design & Technology Project",
+    art: "chess",
+    speed: 70,
+    href: "https://1drv.ms/p/c/f5bd0da8c5428b6f/EdmV14zrVQNDo9OLi6NbbgkBsy614qP7DozEm5fwVdV7xA?e=33pYzf",
+    description:
+      'Created for the "Educational Games and Toys" unit of my GCSE coursework, this reimagined chess set transitions between different "dimensions" of play, exploring how an added spatial layer can increase strategic depth and encourage more abstract thinking about movement and position.',
+  },
+];
 
+// Section title with a number, plus a giant outlined copy of the word sliding behind it.
+function SectionHeading({ number, title, light = false }) {
   return (
-      <div className="relative mb-4 w-full h-52 overflow-hidden rounded-2xl bg-neutral-950 border border-white/10 flex items-center justify-center">
-      <Image
-        src={imageSrc}
-        alt={alt}
-        fill
-        className="object-cover"
-        sizes="(max-width: 768px) 100vw, 50vw"
-        onError={() => setImageSrc("/images/placeholder-project.svg")}
+    <div className="relative mx-auto mb-12 w-full max-w-6xl">
+      <ScrollMarquee
+        words={[title]}
+        reverse
+        className={`outline-word ${light ? "outline-word-light" : ""} pointer-events-none absolute -top-16 left-1/2 w-screen -translate-x-1/2 font-display text-[7rem] font-bold leading-[1.3] md:-top-28 md:text-[11rem] md:leading-[1.3]`}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-transparent to-transparent" />
+      <FadeUp className="relative">
+        <p className={`mb-2 text-xs uppercase tracking-[0.35em] ${light ? "text-sage" : "text-olive"}`}>
+          {number}
+        </p>
+        <h2 className="font-display text-5xl font-semibold tracking-tight md:text-6xl">{title}</h2>
+        <div className={`mt-4 h-1 w-24 rounded-full ${light ? "bg-sage" : "bg-olive"}`} />
+      </FadeUp>
+    </div>
+  );
+}
+
+// Simple shape artwork for each featured project card.
+function ProjectArt({ type }) {
+  return (
+    <div aria-hidden="true" className="relative h-52 w-full overflow-hidden rounded-3xl bg-olive-deep">
+      {type === "lamp" ? (
+        <>
+          <Parallax speed={22} className="absolute left-1/2 top-3 h-44 w-44 -translate-x-1/2">
+            <div className="h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(252,248,236,0.9),rgba(233,223,192,0.25)_45%,transparent_70%)]" />
+          </Parallax>
+          <div className="absolute bottom-0 left-1/2 h-24 w-1.5 -translate-x-1/2 bg-cream" />
+          <div className="absolute bottom-20 left-1/2 h-12 w-28 -translate-x-1/2 rounded-t-full bg-cream" />
+        </>
+      ) : (
+        <Parallax speed={30} className="absolute -inset-10">
+          <div className="h-72 w-full rotate-12 scale-125 bg-[repeating-conic-gradient(#e9dfc0_0_25%,#5c6630_0_50%)] bg-[length:72px_72px] opacity-80" />
+        </Parallax>
+      )}
     </div>
   );
 }
@@ -34,6 +84,7 @@ function ProjectPreview({ src, alt }) {
 // Just hovering, without clicking, zooms it in slightly after 1.5 seconds.
 function ProjectCard({ proj, onOpen }) {
   const [previewing, setPreviewing] = useState(false);
+  const [imageSrc, setImageSrc] = useState(proj.thumbnail || "/images/placeholder-project.svg");
   const timerRef = useRef(null); // the pending 1.5s timer, so we can cancel it if the mouse leaves early
 
   const handleMouseEnter = () => {
@@ -48,320 +99,245 @@ function ProjectCard({ proj, onOpen }) {
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   return (
-    <motion.div
-      variants={staggerItem}
+    <motion.button
+      type="button"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={() => onOpen(proj.id)}
-      className="bg-neutral-900/70 rounded-3xl p-4 transition transform shadow-[0_10px_30px_rgba(0,0,0,0.25)] border border-white/10 cursor-pointer"
+      whileHover={{ y: -8 }}
+      className="block w-full cursor-pointer rounded-[2rem] bg-cream p-3 text-left text-olive-night shadow-[0_24px_50px_rgba(0,0,0,0.3)]"
     >
       <motion.div
-        animate={{ scale: previewing ? 1.06 : 1 }}
+        animate={{ scale: previewing ? 1.04 : 1 }}
         transition={{ duration: 0.9, ease: "easeOut" }}
       >
-        <ProjectPreview
-          src={proj.thumbnail || "/images/placeholder-project.svg"}
+        <ParallaxImage
+          src={imageSrc}
           alt={proj.title}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="aspect-[3/2] w-full rounded-3xl bg-olive-night"
+          onError={() => setImageSrc("/images/placeholder-project.svg")}
         />
       </motion.div>
 
-      <h3 className="font-bold text-lg">{proj.title}</h3>
-      <p className="text-gray-400 text-sm">{proj.description}</p>
-    </motion.div>
+      <div className="px-3 pb-3 pt-4">
+        <h3 className="font-display text-2xl font-semibold">{proj.title}</h3>
+        <p className="mt-1 text-sm leading-relaxed text-olive-deep">{proj.description}</p>
+      </div>
+    </motion.button>
+  );
+}
+
+// The full-size popup. Image on top, caption underneath, so long captions never cover the picture.
+function ProjectPopup({ project, onClose }) {
+  // Pressing Escape closes it too.
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center px-5" role="dialog" aria-modal="true" aria-label={project.title}>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2 }}
+        className="absolute inset-0 bg-olive-night/85 backdrop-blur-sm"
+        onClick={onClose}
+      />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="relative flex max-h-[85vh] w-full max-w-3xl flex-col overflow-y-auto rounded-3xl bg-cream text-olive-night shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close preview"
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-cream text-olive-night transition-colors hover:bg-sage"
+        >
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+            <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
+        <div className="relative h-[50vh] w-full shrink-0 bg-olive-night md:h-[62vh]">
+          <Image src={project.thumbnail || "/images/placeholder-project.svg"} alt={project.title} fill className="object-contain" sizes="100vw" />
+        </div>
+        <div className="shrink-0 p-5">
+          <h4 className="font-display text-xl font-semibold">{project.title}</h4>
+          <p className="mt-1 text-sm text-olive-deep">{project.description}</p>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
 export default function Home() {
   // Which CAD project is open in the popup right now. Null means nothing is open.
   const [expandedProject, setExpandedProject] = useState(null);
+  const activeProject = blenderProjects.find((p) => p.id === expandedProject);
 
-  // heroRef lets us track how far the visitor has scrolled through the hero section,
-  // as a number from 0 (top) to 1 (fully scrolled past). We turn that into the fade,
-  // shrink and drift-up effect so the name gently disappears as the next section arrives.
-  const heroRef = useRef(null);
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroOpacity = useTransform(heroProgress, [0, 1], [1, 0]);
-  const heroScale = useTransform(heroProgress, [0, 1], [1, 0.85]);
-  const heroY = useTransform(heroProgress, [0, 1], [0, -80]);
-
-  // Every other section needs its own ref too, so AppleScrollSection can fade
-  // and scale it in and out as it scrolls through the screen.
-  const cadSectionRef = useRef(null);
+  // Refs for the sections that use the fade-and-scale scroll effect.
   const projectsRef = useRef(null);
   const musicRef = useRef(null);
   const aboutRef = useRef(null);
   const contactRef = useRef(null);
 
+  // The record in the Music section spins as the section scrolls past.
+  const { scrollYProgress: musicProgress } = useScroll({
+    target: musicRef,
+    offset: ["start end", "end start"],
+  });
+  const recordTurn = useTransform(musicProgress, [0, 2], [0, 720]);
+
   return (
-    <main className="relative flex flex-col items-center justify-center min-h-screen bg-neutral-950 text-white">
-      {/* Background particles sitting behind the whole page */}
-      <SoftParticles />
+    <main className="relative w-full overflow-x-clip">
+      <ScrollProgressBar />
       <Navbar />
+      <Hero />
 
-      {/* Hero: the big name and title at the top of the page */}
-      <section
-        id="home"
-        ref={heroRef}
-        className="relative flex flex-col items-center justify-center min-h-screen px-6 overflow-hidden"
-      >
-        {/* Floating particles behind the text */}
-        <FloatingParticles />
-
-        {/* This is what fades, shrinks and drifts up as you scroll past the hero */}
-        <motion.div
-          style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
-          className="flex flex-col items-center"
-        >
-          {/* Animated Name */}
-          <motion.h1
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-6xl md:text-7xl font-extrabold tracking-tight mb-3 mt-24 text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-white/90 to-purple-500 animate-pulse-slow"
-          >
-            Divine Obienu
-          </motion.h1>
-
-          {/* Floating Subtitle */}
-          <motion.h2
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 2, delay: 0.5 }}
-            className="text-lg md:text-xl text-neutral-300 max-w-xl text-center z-10 relative tracking-[0.2em] uppercase"
-          >
-            Design Engineer • Creator • Innovator
-          </motion.h2>
-        </motion.div>
-      </section>
-
-      {/* Projects: a couple of featured design projects, each linking out to a slideshow */}
-      <section
-        id="projects"
-        ref={projectsRef}
-        className="relative min-h-screen flex flex-col justify-center items-center px-8 py-24"
-      >
-        {/* Fades and scales this whole section in and out as you scroll past it */}
-        <AppleScrollSection sectionRef={projectsRef} className="w-full flex flex-col items-center">
-        {/* Fades this heading up into place the first time it scrolls into view */}
-        <FadeUp className="max-w-5xl w-full">
-          <h2 className="text-4xl font-semibold mb-2 text-white tracking-tight">
-            Projects
-          </h2>
-          <div className="h-1 w-24 rounded-full mb-10" style={{ background: "linear-gradient(90deg, #f43f5e, #a78bfa)" }} />
-        </FadeUp>
-
-        {/* Makes the cards below animate in one after the other instead of all at once.
-            Only 2 real projects exist right now, so 2 equal columns keeps them centred
-            as a symmetric pair. Bump this to 3 columns once a third project is added. */}
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-3xl mx-auto items-stretch">
-          {/* LED Lamp — Divine's first project, Year 10-11 */}
-          <motion.a
-            variants={staggerItem}
-            href="https://1drv.ms/p/c/f5bd0da8c5428b6f/EbAq4qFF95ZKmnc7aFObCv4BjB_rHf3NJmEZID0bu7Ltag?e=h0poN3"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full h-full"
-          >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 200, damping: 12 }}
-              className="h-full bg-gradient-to-br from-neutral-900/90 to-neutral-800/70 border border-white/10 rounded-3xl p-8 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_16px_40px_rgba(255,255,255,0.08)] hover:border-white/20 transition cursor-pointer flex flex-col items-center text-center"
-            >
-              <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">
-                Personal Project • Year 10–11
-              </p>
-              <h3 className="text-2xl font-bold tracking-tight text-white mb-4">
-                LED Lamp
-              </h3>
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-rose-400 mb-5">
-                View Presentation <span aria-hidden="true">↗</span>
-              </span>
-              <div className="h-px w-full bg-white/10 mb-5" />
-              <p className="text-gray-300 text-sm leading-relaxed text-left w-full">
-                My first design project, built outside of any coursework. A
-                minimalist LED lamp that prioritises clean form, controlled
-                light spill and user comfort — exploring how simple geometry,
-                surface treatment and colour temperature can shape the mood
-                of a space.
-              </p>
-            </motion.div>
-          </motion.a>
-
-          {/* Transitional Chess — GCSE Design & Technology project */}
-          <motion.a
-            variants={staggerItem}
-            href="https://1drv.ms/p/c/f5bd0da8c5428b6f/EdmV14zrVQNDo9OLi6NbbgkBsy614qP7DozEm5fwVdV7xA?e=33pYzf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full h-full"
-          >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 200, damping: 12 }}
-              className="h-full bg-gradient-to-br from-neutral-900/90 to-neutral-800/70 border border-white/10 rounded-3xl p-8 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_16px_40px_rgba(255,255,255,0.08)] hover:border-white/20 transition cursor-pointer flex flex-col items-center text-center"
-            >
-              <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">
-                GCSE Design &amp; Technology Project
-              </p>
-              <h3 className="text-2xl font-bold tracking-tight text-white mb-4">
-                Transitional Chess
-              </h3>
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-rose-400 mb-5">
-                View Presentation <span aria-hidden="true">↗</span>
-              </span>
-              <div className="h-px w-full bg-white/10 mb-5" />
-              <p className="text-gray-300 text-sm leading-relaxed text-left w-full">
-                Created for the "Educational Games and Toys" unit of my GCSE
-                coursework, this reimagined chess set transitions between
-                different &quot;dimensions&quot; of play, exploring how an
-                added spatial layer can increase strategic depth and
-                encourage more abstract thinking about movement and position.
-              </p>
-            </motion.div>
-          </motion.a>
-        </StaggerGroup>
-        </AppleScrollSection>
-
-        {/* Small heads-up note, sitting outside the grid so it doesn't affect the
-            cards' symmetry. Just a marker, not clickable. Fades up into place
-            the same way everything else on the page does. */}
-        <FadeUp className="absolute bottom-6 right-6 pointer-events-none">
-          <p className="text-xs text-gray-500 border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.03]">
-            New projects coming soon
-          </p>
-        </FadeUp>
-      </section>
-
-
-      {/* CAD Skills: the grid of Blender projects. Click a card to see it full size. */}
-<section
-  id="CAD"
-  ref={cadSectionRef}
-  className="min-h-screen flex flex-col justify-center px-8 py-24"
->
-  <AppleScrollSection sectionRef={cadSectionRef} className="w-full flex flex-col">
-  <FadeUp className="max-w-6xl w-full mx-auto">
-    <h2 className="text-4xl font-semibold mb-2 text-white tracking-tight">CAD Skills</h2>
-    <div className="h-1 w-24 rounded-full mb-8" style={{ background: "linear-gradient(90deg, #fb923c, #f43f5e)" }} />
-  </FadeUp>
-
-  {/* One card per project listed in app/data.js */}
-  <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl w-full mx-auto">
-    {blenderProjects.map((proj) => (
-      <ProjectCard key={proj.id} proj={proj} onOpen={setExpandedProject} />
-    ))}
-  </StaggerGroup>
-  </AppleScrollSection>
-
-  {/* The full-size popup. Only shows up once expandedProject has an id in it.
-      Image on top, caption underneath, so long captions never cover the picture. */}
-  {expandedProject && (
-    (() => {
-      const active = blenderProjects.find((p) => p.id === expandedProject);
-      if (!active) return null;
-      const src = active.thumbnail || "/images/placeholder-project.svg";
-      return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-6">
-          {/* Dimmed background — clicking it closes the popup too */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-            onClick={() => setExpandedProject(null)}
+      {/* A cream "sheet" that slides up over the hero */}
+      <div className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-cream md:rounded-t-[2.5rem]">
+        <div className="pt-12">
+          <ScrollMarquee
+            words={["Design Engineering", "3D Modelling", "Prototyping", "Music", "Expression"]}
+            className="py-2 font-display text-4xl italic leading-normal text-olive md:text-6xl md:leading-normal"
           />
-
-          {/* The popup card itself */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative w-full max-w-3xl max-h-[85vh] rounded-3xl overflow-y-auto border border-white/10 bg-neutral-900/95 shadow-[0_30px_80px_rgba(0,0,0,0.7)] flex flex-col"
-          >
-            {/* Small close button, top right */}
-            <button
-              type="button"
-              onClick={() => setExpandedProject(null)}
-              aria-label="Close preview"
-              className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-white/70 hover:text-white hover:bg-black/60 transition-colors"
-            >
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
-            </button>
-
-            <div className="relative w-full h-[55vh] md:h-[65vh] shrink-0 bg-black/40">
-              <Image src={src} alt={active.title} fill className="object-contain" sizes="100vw" />
-            </div>
-            <div className="p-4 border-t border-white/10 bg-neutral-900/95 shrink-0">
-              <h4 className="font-semibold text-white">{active.title}</h4>
-              <p className="text-sm text-gray-200 mt-1">{active.description}</p>
-            </div>
-          </motion.div>
         </div>
-      );
-    })()
-  )}
-</section>
+      {/* About */}
+            <section id="about" ref={aboutRef} className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-olive px-6 py-32 text-cream md:px-10">
+              <AppleScrollSection sectionRef={aboutRef} className="w-full">
+                <SectionHeading number="01" title="About" light />
+                <div className="mx-auto grid w-full max-w-6xl gap-14 md:grid-cols-[1fr_1.4fr]">
+                  <Parallax speed={60}>
+                    <p className="font-display text-5xl italic leading-tight text-cream-deep md:text-7xl">Telling my story.</p>
+                  </Parallax>
+                  <FadeUp delay={0.15} className="space-y-5 text-lg leading-relaxed">
+                    <p>I'm Divine Obienu, an aspiring Design Engineer who is always curious about how things work and how to make them better. I like taking an idea from a sketch to a 3D model, and then into a real-world prototype.</p>
+                    <p>Outside of engineering, I love to spend time making music, learning about different cultures/thought processes of people and in some occasions animals. In my music, I'm mainly writing things that are about faith, however a common theme you'd find in my lyrics isn't me dishing a line about &quot;find Christ&quot; but rather it's more about telling my story and experiences I've had. Which all in all is what everything I do is about. Telling my story.</p>
+                    <p>This portfolio showcases skills I've spent my time developing; however, it is nowhere near complete yet. There is still so much more I want to learn and create, and I hope to share that journey with you.</p>
+                  </FadeUp>
+                </div>
+              </AppleScrollSection>
+            </section>
+        {/* Projects */}
+        <section id="projects" ref={projectsRef} className="relative flex min-h-screen flex-col justify-center px-6 py-32 md:px-10">
+          <AppleScrollSection sectionRef={projectsRef} className="w-full">
+            <SectionHeading number="02" title="Projects" />
 
+            <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
+              {featuredProjects.map((project, index) => (
+                // The second card starts lower and moves faster than the first.
+                <Parallax key={project.title} speed={project.speed} className={index === 1 ? "md:mt-24" : ""}>
+                  <motion.a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ y: -10 }}
+                    transition={{ type: "spring", stiffness: 220, damping: 18 }}
+                    className="group flex h-full flex-col rounded-[2rem] border border-olive/20 bg-cream-light p-4 shadow-[0_20px_50px_rgba(59,66,32,0.14)]"
+                  >
+                    <ProjectArt type={project.art} />
+                    <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                      <p className="text-xs uppercase tracking-[0.2em] text-olive">{project.label}</p>
+                      <h3 className="mt-2 font-display text-3xl font-semibold">{project.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-olive-deep">{project.description}</p>
+                      <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-olive px-5 py-2.5 text-sm font-medium text-cream transition-colors group-hover:bg-olive-night">
+                        View Presentation <span aria-hidden="true">↗</span>
+                      </span>
+                    </div>
+                  </motion.a>
+                </Parallax>
+              ))}
+            </div>
 
-      {/* Music: just some text, same scroll effect as everywhere else */}
-      <section
-        id="music"
-        ref={musicRef}
-        className="min-h-screen flex flex-col justify-center px-8 py-24 relative z-10"
-      >
+            <p className="mx-auto mt-20 w-fit rounded-full border border-olive/30 px-4 py-2 text-xs text-olive">
+              New projects coming soon...
+            </p>
+          </AppleScrollSection>
+        </section>
+      </div>
+
+      {/* Full-width image band: the picture and the words move at different speeds */}
+      <section aria-label="My process" className="relative flex min-h-screen items-center justify-center overflow-hidden bg-olive-night px-6 py-32 text-cream">
+        <ParallaxImage src="/images/blender/skatepark.png" alt="" className="absolute! inset-0" />
+        {/* Tints the grey render olive */}
+        <div className="absolute inset-0 bg-olive mix-blend-color" />
+        <div className="absolute inset-0 bg-gradient-to-b from-olive-night/70 via-olive-night/45 to-olive-night/80" />
+        <Parallax speed={100} className="z-10 w-full max-w-4xl text-center">
+          <ScrollRevealText
+            text="I like taking an idea from a sketch to a 3D model, and then into a real-world prototype."
+            className="font-display text-3xl leading-snug md:text-6xl md:leading-tight"
+          />
+          <p className="mt-10 text-xs uppercase tracking-[0.35em] text-sage">Sketch → Model → Prototype</p>
+        </Parallax>
+      </section>
+
+      {/* CAD Skills: one card per project in app/data.js. Click a card to see it full size. */}
+      <section id="CAD" className="relative bg-olive-deep px-6 py-32 text-cream md:px-10">
+        <SectionHeading number="03" title="CAD Skills" light />
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-8 pb-16 md:grid-cols-2 md:gap-x-10">
+          {blenderProjects.map((proj, index) => (
+            // The two columns drift at different speeds.
+            <Parallax key={proj.id} speed={index % 2 === 0 ? 15 : 55} className={index % 2 === 1 ? "md:translate-y-16" : ""}>
+              <FadeUp delay={(index % 2) * 0.12}>
+                <ProjectCard proj={proj} onOpen={setExpandedProject} />
+              </FadeUp>
+            </Parallax>
+          ))}
+        </div>
+      </section>
+      {activeProject && <ProjectPopup project={activeProject} onClose={() => setExpandedProject(null)} />}
+
+      {/* Music */}
+      <section id="music" ref={musicRef} className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-cream px-6 py-32 md:px-10">
         <AppleScrollSection sectionRef={musicRef} className="w-full">
-        <FadeUp className="max-w-3xl w-full mx-auto">
-          <h2 className="text-4xl font-semibold mb-2 text-white tracking-tight">Music</h2>
-          <div className="h-1 w-24 rounded-full mb-8" style={{ background: "linear-gradient(90deg, #a78bfa, #38bdf8)" }} />
-        </FadeUp>
-        <FadeUp delay={0.15} className="text-gray-200 max-w-3xl mx-auto leading-relaxed text-lg">
-          <p>
-            Music is where I tell the stories behind everything I learn, fight, or overcome.
-I create Christian rap that blends faith, honesty, and reflection — the same mindset I bring into my engineering work. It’s another way I communicate: not just through visuals or design, but through rhythm, lyricism, and testimony.
-          </p>
-        </FadeUp>
+          <SectionHeading number="04" title="Music" />
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-16 md:grid-cols-2">
+            <FadeUp delay={0.15}>
+              <p className="text-lg leading-relaxed text-olive-deep">
+                Music is where I tell the stories behind everything I learn, or overcome. I create Christian rap that blends faith, honesty, and reflection which is the same mindset I try to bring into my engineering work. It’s another way I communicate: not just through visuals or design, but through rhythm, lyricism, and testimony.
+              </p>
+            </FadeUp>
+            <Parallax speed={80} className="mx-auto w-full max-w-sm">
+              <div aria-hidden="true" className="relative aspect-square w-full">
+                <motion.div style={{ rotate: recordTurn }} className="parallax-layer vinyl absolute inset-0 rounded-full shadow-[0_30px_60px_rgba(38,43,20,0.35)]">
+                  <div className="absolute inset-[33%] flex items-start justify-center rounded-full bg-cream-deep pt-4">
+                    <span className="font-display text-sm italic text-olive-deep">Divinity</span>
+                  </div>
+                  <div className="absolute inset-[48.5%] rounded-full bg-olive-night" />
+                </motion.div>
+                {/* The light reflection stays still while the record turns under it */}
+                <div className="vinyl-shine absolute inset-0 rounded-full" />
+              </div>
+            </Parallax>
+          </div>
         </AppleScrollSection>
       </section>
 
-      {/* About: a short bio, laid out the same way as Music */}
-      <section
-        id="about"
-        ref={aboutRef}
-        className="min-h-screen flex flex-col justify-center px-8 py-24 relative z-10"
-      >
-        <AppleScrollSection sectionRef={aboutRef} className="w-full">
-        <FadeUp className="max-w-4xl w-full mx-auto">
-          <h2 className="text-4xl font-semibold mb-2 text-white tracking-tight">About</h2>
-          <div className="h-1 w-24 rounded-full mb-8" style={{ background: "linear-gradient(90deg, #34d399, #60a5fa)" }} />
-        </FadeUp>
-        <FadeUp delay={0.15} className="text-gray-200 max-w-4xl mx-auto leading-relaxed text-lg">
-          <p>
-            I'm Divine Obienu, an aspiring Design Engineer who is always curious about how things work and how to make them better.
-            I like taking an idea from a sketch to a 3D model, and then into a real-world prototype. Outside of engineering, I love to spend time making music, learning about different cultures/thought processes of people and in some occasions animals.
-            In my music, I'm mainly writing things that are about faith, however a common theme you'd find in my lyrics isn't me dishing a line about "find Christ" but rather it's more about telling my story and experiences I've had. Which all in all is what everything I do is about. Telling my story.
-            This portfolio showcases skills I've spent my time developing; however, it is no where near complete yet. There is still so much more I want to learn and create, and I hope to share that journey with you.
-          </p>
-        </FadeUp>
+      
+
+      {/* Contact */}
+      <section id="contact" ref={contactRef} className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-cream-deep px-6 py-28">
+        <Parallax speed={120} className="pointer-events-none absolute -left-16 bottom-0 h-96 w-72">
+          <div className="h-96 w-72 rounded-t-full bg-sage/60" />
+        </Parallax>
+        <Parallax speed={-80} className="pointer-events-none absolute -right-20 top-24 h-72 w-72">
+          <div className="h-72 w-72 rounded-full border-[28px] border-olive/20" />
+        </Parallax>
+        <AppleScrollSection sectionRef={contactRef} className="relative z-10 w-full">
+          <FadeUp>
+            <ContactForm />
+          </FadeUp>
         </AppleScrollSection>
       </section>
 
-      {/* Contact: the form component drops in here */}
-      <section
-        id="contact"
-        ref={contactRef}
-        className="min-h-screen flex flex-col justify-center px-8 py-24 mb-20"
-      >
-        <AppleScrollSection sectionRef={contactRef} className="w-full">
-        <FadeUp>
-          <ContactForm />
-        </FadeUp>
-        </AppleScrollSection>
-      </section>
+      <footer className="bg-olive-night px-6 pb-24 pt-14 text-center text-cream">
+        <p className="font-display text-3xl italic">Divine Obienu</p>
+        <p className="mt-2 text-xs uppercase tracking-[0.3em] text-sage">Design Engineer • Creator • Innovator</p>
+      </footer>
     </main>
   );
 }

@@ -11,7 +11,7 @@
   width: 48px;
   height: 48px;
   isolation: isolate;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
 /* =========================================
@@ -27,10 +27,10 @@
   height: 46px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(245, 239, 220, 0.2);
   border-radius: 12px;
-  background: #181818;
-  color: white;
+  background: #3b4220;
+  color: #f5efdc;
   cursor: pointer;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
   transition:
@@ -41,12 +41,12 @@
 
 .coverButton:hover {
   transform: scale(1.06);
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(245, 239, 220, 0.45);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
 }
 
 .coverButton:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid #f5efdc;
   outline-offset: 4px;
 }
 
@@ -63,13 +63,13 @@
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(circle at 30% 25%, #555, transparent 45%),
-    linear-gradient(135deg, #303030, #101010);
-  color: rgba(255, 255, 255, 0.85);
+    radial-gradient(circle at 30% 25%, #8a9455, transparent 45%),
+    linear-gradient(135deg, #5c6630, #262b14);
+  color: rgba(245, 239, 220, 0.85);
 }
 
 .coverPlaying {
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(245, 239, 220, 0.55);
 }
 
 /* Small indicator on the artwork */
@@ -82,22 +82,22 @@
   height: 6px;
   border: 1px solid rgba(0, 0, 0, 0.8);
   border-radius: 50%;
-  background: #888;
+  background: #bcc291;
   transition: background 180ms ease;
 }
 
 .statusPlaying {
-  background: #72e6a2;
-  box-shadow: 0 0 8px rgba(114, 230, 162, 0.75);
+  background: #d9e08f;
+  box-shadow: 0 0 8px rgba(217, 224, 143, 0.75);
   animation: musicPulse 1.8s ease-in-out infinite;
 }
 
 @keyframes musicPulse {
   0%, 100% {
-    box-shadow: 0 0 3px rgba(114, 230, 162, 0.4);
+    box-shadow: 0 0 3px rgba(217, 224, 143, 0.4);
   }
   50% {
-    box-shadow: 0 0 9px rgba(114, 230, 162, 0.9);
+    box-shadow: 0 0 9px rgba(217, 224, 143, 0.9);
   }
 }
 
@@ -135,10 +135,10 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(245, 239, 220, 0.13);
   border-radius: 50%;
-  background: rgba(20, 20, 23, 0.94);
-  color: rgba(255, 255, 255, 0.85);
+  background: rgba(59, 66, 32, 0.94);
+  color: rgba(245, 239, 220, 0.85);
   cursor: pointer;
   backdrop-filter: blur(12px);
   transition:
@@ -149,8 +149,8 @@
 
 .controlButton:hover:not(:disabled) {
   transform: scale(1.1);
-  background: #383838;
-  color: white;
+  background: #5c6630;
+  color: #f5efdc;
 }
 
 .controlButton:disabled {
@@ -159,13 +159,13 @@
 }
 
 .controlButton:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid #f5efdc;
   outline-offset: 3px;
 }
 
 .controlActive {
-  background: #383838;
-  color: white;
+  background: #5c6630;
+  color: #f5efdc;
 }
 
 /* =========================================
@@ -182,9 +182,9 @@
   flex-direction: column;
   padding: 11px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(245, 239, 220, 0.12);
   border-radius: 15px;
-  background: rgba(15, 15, 18, 0.96);
+  background: rgba(38, 43, 20, 0.96);
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(20px);
   animation: playlistAppear 180ms ease-out;
@@ -210,7 +210,7 @@
 }
 
 .panelTitle {
-  color: #f5f5f5;
+  color: #f5efdc;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -225,7 +225,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #aaa;
+  color: #bcc291;
   cursor: pointer;
   transition:
     background 150ms ease,
@@ -233,8 +233,8 @@
 }
 
 .panelClose:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+  background: rgba(245, 239, 220, 0.1);
+  color: #f5efdc;
 }
 
 /* =========================================
@@ -248,7 +248,7 @@
   padding: 3px;
   margin-bottom: 8px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.055);
+  background: rgba(245, 239, 220, 0.055);
 }
 
 .collectionTab {
@@ -257,7 +257,7 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #999;
+  color: #bcc291;
   font-size: 10px;
   font-weight: 500;
   cursor: pointer;
@@ -267,12 +267,12 @@
 }
 
 .collectionTab:hover {
-  color: white;
+  color: #f5efdc;
 }
 
 .activeTab {
-  background: rgba(255, 255, 255, 0.12);
-  color: white;
+  background: rgba(245, 239, 220, 0.12);
+  color: #f5efdc;
 }
 
 /* =========================================
@@ -294,7 +294,7 @@
 
 .trackList::-webkit-scrollbar-thumb {
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(245, 239, 220, 0.2);
 }
 
 .trackRow {
@@ -307,7 +307,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: white;
+  color: #f5efdc;
   text-align: left;
   cursor: pointer;
   transition:
@@ -316,12 +316,12 @@
 }
 
 .trackRow:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(245, 239, 220, 0.07);
 }
 
 .currentTrack {
-  border-color: rgba(255, 255, 255, 0.09);
-  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(245, 239, 220, 0.09);
+  background: rgba(245, 239, 220, 0.07);
 }
 
 .trackMarker {
@@ -331,11 +331,11 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  color: #aaa;
+  color: #bcc291;
 }
 
 .currentTrack .trackMarker {
-  color: #fff;
+  color: #f5efdc;
 }
 
 .trackText {
@@ -348,7 +348,7 @@
 
 .trackTitle {
   overflow: hidden;
-  color: #f2f2f2;
+  color: #f5efdc;
   font-size: 11px;
   font-weight: 500;
   text-overflow: ellipsis;
@@ -357,7 +357,7 @@
 
 .trackArtist {
   overflow: hidden;
-  color: #909090;
+  color: #bcc291;
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -365,7 +365,7 @@
 
 .emptyState {
   padding: 15px 5px;
-  color: #999;
+  color: #bcc291;
   font-size: 11px;
   text-align: center;
 }
@@ -424,10 +424,10 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(245, 239, 220, 0.2);
   border-radius: 50%;
-  background: rgba(20, 20, 23, 0.95);
-  color: white;
+  background: rgba(59, 66, 32, 0.95);
+  color: #f5efdc;
   cursor: pointer;
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
   transition: transform 160ms ease;
@@ -438,7 +438,7 @@
 }
 
 .restoreButton:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid #f5efdc;
   outline-offset: 3px;
 }
 

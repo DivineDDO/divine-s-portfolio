@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./MusicWidget.module.css";
-import { MUSIC_COLLECTIONS, MUSIC_TRACKS } from "@/lib/musicLibrary";
+import { MUSIC_COLLECTIONS, MUSIC_TRACKS } from "@/library/musicLibrary";
 
 const STORAGE_KEY = "divine-portfolio-last-played-track";
 
