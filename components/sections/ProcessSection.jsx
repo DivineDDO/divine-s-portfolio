@@ -10,7 +10,7 @@ const stages = [
 
 export default function ProcessSection() {
   return (
-    <section aria-labelledby="process-title" className="relative overflow-hidden bg-olive-night px-6 py-28 text-cream md:px-10 md:py-36">
+    <section id="process" aria-labelledby="process-title" className="relative overflow-hidden bg-olive-night px-6 py-28 text-cream md:px-10 md:py-36">
       <div className="absolute inset-0 opacity-25">
         <ParallaxImage src="/images/blender/skatepark.png" alt="" className="absolute inset-0 h-full w-full" />
       </div>
