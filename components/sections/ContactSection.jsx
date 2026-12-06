@@ -46,16 +46,6 @@ export default function ContactSection() {
               <span aria-hidden="true">↗</span>
             </a>
 
-            <a
-              href={"mailto:" + CONTACT_LINKS.email}
-              className="inline-flex min-h-12 items-center gap-3 rounded-full border border-olive/35 bg-cream-light/70 px-6 py-3 text-sm font-semibold text-olive-night transition duration-200 hover:-translate-y-0.5 hover:border-olive hover:bg-cream-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-              Email Me
-            </a>
           </div>
 
           <p className="mt-4 text-xs text-olive/75">{CONTACT_LINKS.email}</p>
